@@ -25,10 +25,6 @@ import no.nav.tms.token.support.user.token.verification.LevelOfAssurance
 import no.nav.tms.token.support.user.token.verificaton.mock.userTokenMock
 import java.lang.IllegalArgumentException
 
-private const val testIssuer = "test-issuer"
-private val jwtStub = JwtStub(testIssuer)
-private val stubToken = jwtStub.createTokenFor("subject", "audience")
-
 internal fun ApplicationTestBuilder.mockApi(
     corsAllowedOrigins: String = "*.nav.no",
     corsAllowedSchemes: String = "https",
@@ -78,7 +74,7 @@ internal suspend fun ApplicationCall.respondRawJson(content: String) =
 
 internal suspend fun HttpClient.authenticatedGet(
     urlString: String,
-    token: String = stubToken,
+    token: String = "<token>",
     extraheaders: Map<String, String>? = null,
     queryParams: Map<String, String>? = null
 ): HttpResponse =

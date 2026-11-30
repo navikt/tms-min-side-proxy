@@ -24,8 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.caffeine)
-
+    implementation(managed.caffeine)
     implementation(managed.bundles.ktorServer)
     implementation(managed.bundles.ktorClient)
     implementation(managed.ktor.serialization.jackson)
@@ -40,10 +39,7 @@ dependencies {
     implementation(managed.tms.commonLib.observability)
     implementation(managed.tms.commonLib.teamLogger)
 
-    runtimeOnly(libs.ktor.server.auth.jwt)
-
     testImplementation(managed.junit.api)
-    testImplementation(libs.ktor.server.auth.jwt)
     testImplementation(managed.ktor.test.server)
     testImplementation(managed.kotest.assertion)
     testImplementation(managed.mockk)
